@@ -766,7 +766,7 @@ export default function App() {
             </div>
         </div>, document.body)}
         <InstallHint />
-        {/* the questions bot (اسأل الدفتر) was removed on Noor's request; git commit d90bd74 has it */}
-        <p className="ln-build">نسخة 8 ديسمبر · 7:28م</p>
+        <p className="ln-build">نسخة 8 ديسمبر · 7:25م</p>
+        <Bot />
     </FileCard>;
 }
