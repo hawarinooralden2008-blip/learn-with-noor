@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learn with Noor</title>
+    <link rel="icon" href="logo.png" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Learn Noor" />
+    <meta name="theme-color" content="#ff7b00" />
+  </head>
+  <body>
+    <script>
+      // If the app's script fails to arrive (a deploy swapping files under us),
+      // reload once instead of leaving a blank screen.
+      (function () {
+        window.addEventListener('error', function (e) {
+          var t = e && e.target;
+          if (!t || t.tagName !== 'SCRIPT') return;
+          try {
+            if (sessionStorage.getItem('lwn_retry')) return;
+            sessionStorage.setItem('lwn_retry', '1');
+            location.replace(location.pathname + '?r=' + Date.now());
+          } catch (err) {}
+        }, true);
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main-netlify.tsx"></script>
+  </body>
+</html>
