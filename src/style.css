@@ -465,3 +465,30 @@ body .file-card { background: #f4e7cf !important; padding: 0 !important; box-sha
 .ln-rk-sc { font-weight:900; color:#ffd0a8; font-size:17px; flex:none; display:inline-flex; align-items:baseline; gap:4px; }
 .ln-rk-sc small { font-size:11px; font-weight:700; color:#c9a48a; }
 .ln-rk-note { text-align:center; margin-top:10px; }
+
+/* امتحن نفسك (quiz) */
+.ln-quiz { margin: auto 12px 12px auto; padding: 0; width: min(400px, calc(100vw - 24px)); max-height: min(560px, calc(100vh - 24px)); border: 3px solid #2b2118; border-radius: 18px; background: #fffaf0; box-shadow: 5px 5px 0 #2b2118; color: #2b2118; overflow: hidden; }
+.ln-quiz[open] { display: flex; flex-direction: column; }
+.ln-quiz::backdrop { background: rgba(43,33,24,.35); }
+.ln-quiz-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px; background: #f4e7cf; border-bottom: 2px dashed #2b2118; }
+.ln-quiz-title { font-family: "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive; font-weight: 800; font-size: 24px; color: #d7263d; transform: rotate(-1.5deg); }
+.ln-quiz-x { width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; font-weight: 800; color: #2b2118; cursor: pointer; }
+.ln-quiz-body { padding: 14px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.ln-quiz-intro { font-size: 15px; line-height: 1.7; margin: 0; }
+.ln-quiz-step { font-size: 12px; font-weight: 800; color: #8a5a2b; }
+.ln-quiz-word { font-family: Impact, "Arial Black", sans-serif; font-size: 34px; letter-spacing: .02em; text-transform: uppercase; color: #2b2118; text-align: center; padding: 6px 0 2px; word-break: break-word; }
+.ln-quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+.ln-quiz-opt { min-height: 48px; text-align: start; padding: 10px 14px; border-radius: 12px; border: 2px solid #2b2118; background: #fff; font: inherit; font-size: 16px; font-weight: 700; color: #2b2118; cursor: pointer; }
+.ln-quiz-opt.right { background: #d8f5cf; border-color: #1b7a3a; }
+.ln-quiz-opt.wrong { background: #ffe0e0; border-color: #a3180a; }
+.ln-quiz-opt.dim { opacity: .55; }
+.ln-quiz-fb { font-size: 15px; font-weight: 800; color: #a3180a; text-align: center; }
+.ln-quiz-fb.ok { color: #1b7a3a; }
+.ln-quiz-next { min-height: 48px; border-radius: 12px; border: 2px solid #2b2118; background: #ff7b00; color: #2b2118; font: inherit; font-weight: 900; font-size: 16px; box-shadow: 3px 3px 0 #2b2118; cursor: pointer; }
+.ln-quiz-next:active { transform: translate(1px,1px); box-shadow: 2px 2px 0 #2b2118; }
+.ln-quiz-end { text-align: center; font-size: 14px; font-weight: 800; color: #8a5a2b; }
+.ln-quiz-big { text-align: center; font-family: Impact, "Arial Black", sans-serif; font-size: 56px; color: #2b2118; line-height: 1; }
+.ln-quiz-big small { font-size: 18px; font-family: inherit; color: #8a5a2b; margin-inline-start: 6px; }
+.ln-quiz-line { text-align: center; font-size: 15px; font-weight: 700; margin: 0; }
+.ln-quiz-note { font-size: 13px; color: #6b5544; margin: 0; text-align: center; line-height: 1.7; }
+.ln-quiz-x2 { min-height: 44px; border-radius: 12px; border: 2px solid #2b2118; background: #fffaf0; color: #2b2118; font: inherit; font-weight: 800; cursor: pointer; }

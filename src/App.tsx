@@ -7,6 +7,7 @@ import { book, LESSONS } from './book';
 import logo from './photos/logo.png';
 import { TrialGift, WordRequest, Friends } from './extras';
 import { Rank } from './rank';
+import { Quiz } from './quiz';
 
 type E = { id: number; word: string; meaning: string; line: string; lineAr: string; title: string; year: number; kind: string; book?: boolean; pos?: string; lesson?: string; sec?: string; def?: string; partial?: boolean; alt?: string[] };
 const bookEntries: E[] = book.map(b => ({ id: b.id, word: b.word, meaning: b.meaning, line: b.eg, lineAr: '', title: '', year: 0, kind: 'كتابي', book: true, pos: b.pos, lesson: b.lesson, sec: b.sec, def: b.def, partial: b.partial, alt: b.alt }));
@@ -205,51 +206,6 @@ function sayWord(word: string, line: string, setMsg?: (m: string) => void) {
         const pr = a.play();
         if (pr && typeof pr.catch === 'function') pr.catch(fall);
     } catch (err) { fall(); }
-}
-
-const faq = [
-    { q: 'الموقع ده إيه؟', a: 'قاموس صغير بتذاكر منه كلمات إنجليزي. كل كلمة ليها تذكرة فيها المعنى بالعربي وجملة تفهم منها الكلمة.' },
-    { q: 'أدور على كلمة إزاي؟', a: 'اكتب في خانة البحث فوق. تقدر تكتب الكلمة بالإنجليزي أو معناها بالعربي، ولو كتبت جزء منها أو غلطت حرف هتلاقيها برضه. وتقدر كمان تدوس على حرف من A لـ Z.' },
-    { q: 'وضع الاختبار بيشتغل إزاي؟', a: 'دوس على "وضع الاختبار"، المعنى والترجمة بيختفوا. جرّب تفتكر المعنى الأول، وبعدين دوس "اظهر المعنى" تتأكد. دوس "اقفل وضع الاختبار" ترجع كل حاجة.' },
-    { q: 'إيه الكروت اللي مكتوب عليها "من كتابي"؟', a: 'دي كلمات كتابك بالمعنى زي ما هو مطبوع في الكتاب، ومعاها نوع الكلمة والدرس. دوس على "من كتابي" فوق عشان تشوفها لوحدها، واختار الدرس.' },
-    { q: 'الكلمات جاية منين؟', a: 'فيه كلمات معاها جملة مشهورة من فيلم أو كرتون، واسم الفيلم مكتوب تحتها. وكلمات "من كتابي" معناها زي المطبوع في الكتاب. باقي الكلمات معاها جملة بسيطة مكتوب جنبها "مثال".' },
-    { q: 'مش لاقي كلمة، أعمل إيه؟', a: 'جرّب تكتب جزء من الكلمة أو معناها بالعربي. لو مش موجودة، قول لنور عليها وهيضيفها في النسخة الجاية.' },
-];
-
-function Bot() {
-    const [open, setOpen] = useState(false);
-    const [sel, setSel] = useState<number | null>(null);
-    const ref = useRef<HTMLDialogElement>(null);
-    useEffect(() => {
-        const d = ref.current;
-        if (!d) return;
-        if (open && !d.open) d.showModal();
-        if (!open && d.open) d.close();
-    }, [open]);
-    return <>
-        <button type="button" className="ln-bubble" aria-label="افتح المساعد" onClick={() => { setSel(null); setOpen(true); }}>
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 6h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#fff" stroke="#2b2118" strokeWidth="2" strokeLinejoin="round" /><circle cx="10" cy="15" r="2" fill="#ff7b00" /><circle cx="16" cy="15" r="2" fill="#ff7b00" /><circle cx="22" cy="15" r="2" fill="#ff7b00" /></svg>
-        </button>
-        <button type="button" className="ln-bubble ln-bubble-top" aria-label="افتح المساعد" onClick={() => { setSel(null); setOpen(true); }}>
-            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 6h22a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H15l-7 6v-6H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z" fill="#fff" stroke="#2b2118" strokeWidth="2" strokeLinejoin="round" /><circle cx="10" cy="15" r="2" fill="#ff7b00" /><circle cx="16" cy="15" r="2" fill="#ff7b00" /><circle cx="22" cy="15" r="2" fill="#ff7b00" /></svg>
-        </button>
-        <dialog ref={ref} className="ln-bot" dir="rtl" onClose={() => setOpen(false)} onClick={e => { if (e.target === ref.current) setOpen(false); }}>
-            <div className="ln-bot-head">
-                <span className="ln-bot-title">اسأل الدفتر</span>
-                <button type="button" className="ln-bot-x" aria-label="اقفل" onClick={() => setOpen(false)}>✕</button>
-            </div>
-            <div className="ln-bot-body">
-                <div className="ln-msg ln-msg-bot">أهلاً! اختار سؤال وأنا أجاوبك.</div>
-                {sel !== null && <>
-                    <div className="ln-msg ln-msg-me">{faq[sel].q}</div>
-                    <div className="ln-msg ln-msg-bot">{faq[sel].a}</div>
-                </>}
-                <div className="ln-chips">
-                    {faq.map((f, i) => i !== sel && <button key={f.q} type="button" className="ln-chip" onClick={() => setSel(i)}>{f.q}</button>)}
-                </div>
-            </div>
-        </dialog>
-    </>;
 }
 
 function Gate({ onOk }: { onOk: () => void }) {
@@ -609,6 +565,7 @@ export default function App() {
     const [les, setLes] = useState('');
     const [view, setView] = useState<'words' | 'me' | 'rank'>(() => { try { return new URLSearchParams(location.search).has('me') ? 'me' : 'words'; } catch (e) { return 'words'; } });
     const [heard, setHeard] = useState<Record<number, boolean>>({});
+    const [searched, setSearched] = useState<Record<string, boolean>>({});
     const [pid, setPid] = useState('');
     const [serverScore, setServerScore] = useState<number | null>(null);
     const [user, setUser] = useState('');
@@ -684,6 +641,8 @@ export default function App() {
             if (p0) { pidRef.current = p0; setPid(p0); }
             const h = localStorage.getItem('lwn_heard');
             if (h) setHeard(JSON.parse(h));
+            const sr = localStorage.getItem('lwn_search');
+            if (sr) setSearched(JSON.parse(sr));
             const raw = localStorage.getItem('lwn_days');
             const arr: string[] = raw ? JSON.parse(raw) : [];
             const today = new Date().toLocaleDateString('en-CA');
@@ -711,6 +670,17 @@ export default function App() {
         if (kind === 'ex') r = r.filter(e => e.kind === 'مثال');
         return r;
     }, [nq, letter, kind, les, isFront]);
+    useEffect(() => {
+        if (!nq || nq.length < 2) return;
+        try {
+            const raw = localStorage.getItem('lwn_search');
+            const o: Record<string, boolean> = raw ? JSON.parse(raw) : {};
+            let added = false;
+            list.slice(0, 20).forEach(e => { const k = String(e.id); if (!o[k]) { o[k] = true; added = true; } });
+            if (added) { localStorage.setItem('lwn_search', JSON.stringify(o)); setSearched(o); }
+        } catch (e) {}
+    }, [nq, list]);
+    const studyPool = useMemo(() => entries.filter(e => heard[e.id] || searched[String(e.id)]), [heard, searched]);
     const shown = list;
     return <FileCard lang="ar" dir="rtl">
         <div className="ln-paper">
@@ -768,7 +738,7 @@ export default function App() {
             </div>
         </div>, document.body)}
         <InstallHint />
-        <p className="ln-build">نسخة 9 ديسمبر · 8:50ص</p>
-        <Bot />
+        <p className="ln-build">نسخة 9 ديسمبر · 8:49ص</p>
+        <Quiz pool={studyPool} all={entries} />
     </FileCard>;
 }
