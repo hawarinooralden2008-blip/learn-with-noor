@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { FileButton, FileCard, TextField } from './ui';
-import { topBoard, startPlayer, revealWord, claimDevice, myScore, myName, setName, checkName, touchStreak, restoreStreak, sb, authError, markStudied, type Row, type StreakInfo } from './board';
+import { topBoard, startPlayer, revealWord, claimDevice, myScore, myName, setName, checkName, touchStreak, restoreStreak, sb, authError, markStudied, studySync, type Row, type StreakInfo } from './board';
 import { entries as general } from './data';
 import { book, LESSONS } from './book';
 import logo from './photos/logo.png';
@@ -586,6 +586,28 @@ export default function App() {
         if (joyT.current) window.clearTimeout(joyT.current);
         joyT.current = window.setTimeout(() => setJoy(false), 900);
     };
+    // Words he opened or searched, and his misses, live on the phone. Once he is
+    // signed in they also go to his account (study_sync), so another phone gets
+    // the same pool. If the function is not installed yet this quietly does
+    // nothing and the page keeps using the phone copy.
+    const missT = useRef<number | null>(null);
+    const syncStudy = async () => {
+        const words = Array.from(new Set([...Object.keys(heard).map(Number), ...Object.keys(searched).map(Number)])).filter(n => !isNaN(n));
+        let miss: Record<string, number> = {};
+        try { const raw = localStorage.getItem('lwn_quiz_miss'); miss = raw ? JSON.parse(raw) : {}; } catch (e) { miss = {}; }
+        const rows = await studySync(words, miss || {});
+        if (!rows || rows.length === 0) return;
+        const h: Record<number, boolean> = {};
+        const m: Record<string, number> = {};
+        rows.forEach(r => { h[r.word_id] = true; if (r.missed > 0) m[String(r.word_id)] = r.missed; });
+        setHeard(prev => ({ ...h, ...prev }));
+        try { localStorage.setItem('lwn_quiz_miss', JSON.stringify(m)); } catch (e) {}
+    };
+    const pushMiss = (m: Record<string, number>) => {
+        if (!user) return;
+        if (missT.current) window.clearTimeout(missT.current);
+        missT.current = window.setTimeout(() => { studySync([], m); }, 1200);
+    };
     const onRestore = async () => {
         setRMsg('');
         try { setSInfo(await restoreStreak()); setRMsg('تم، الستريك رجع.'); bumpJoy(); }
@@ -604,7 +626,7 @@ export default function App() {
                     id = st.id;
                 }
                 setServerScore(await revealWord(id || null, wordId));
-                if (user) markStudied().catch(() => {});
+                if (user) { markStudied().catch(() => {}); studySync([wordId], {}); }
                 bumpJoy();
             } catch (e) { /* offline or rate-limited: local count still shows */ }
         });
@@ -620,6 +642,7 @@ export default function App() {
                 else { setServerScore(await myScore()); }
                 setMyNm(await myName());
                 setSInfo(await touchStreak());
+                await syncStudy();
             } catch (e) {}
         } else {
             setServerScore(null);
@@ -629,7 +652,7 @@ export default function App() {
         sb.auth.getSession().then(({ data }) => {
             const email = data.session?.user?.email || '';
             setUser(email);
-            if (email) { myScore().then(setServerScore).catch(() => {}); myName().then(setMyNm).catch(() => {}); touchStreak().then(setSInfo).catch(() => {}); }
+            if (email) { myScore().then(setServerScore).catch(() => {}); myName().then(setMyNm).catch(() => {}); touchStreak().then(setSInfo).catch(() => {}); window.setTimeout(() => { syncStudy(); }, 800); }
         });
         const { data: sub } = sb.auth.onAuthStateChange(() => { afterAuth(); });
         return () => { sub.subscription.unsubscribe(); };
@@ -739,6 +762,6 @@ export default function App() {
         </div>, document.body)}
         <InstallHint />
         <p className="ln-build">نسخة 9 ديسمبر · 9:55ص</p>
-        <Quiz pool={studyPool} all={entries} />
+        <Quiz pool={studyPool} all={entries} onMiss={pushMiss} />
     </FileCard>;
 }

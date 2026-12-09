@@ -58,7 +58,7 @@ const ICON = <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
     <path d="M18 21l2.6 2.6L26 18" stroke="#1b7a3a" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
 </svg>;
 
-export function Quiz({ pool, all }: { pool: W[]; all: W[] }) {
+export function Quiz({ pool, all, onMiss }: { pool: W[]; all: W[]; onMiss?: (m: Record<string, number>) => void }) {
     const [open, setOpen] = useState(false);
     const [tab, setTab] = useState<'mean' | 'exam'>('mean');
     const [stage, setStage] = useState<'intro' | 'q' | 'done'>('intro');
@@ -100,6 +100,7 @@ export function Quiz({ pool, all }: { pool: W[]; all: W[] }) {
             setMissed(ms => ms.concat(q.w.word));
         }
         writeMiss(m);
+        if (onMiss) onMiss(m);
     };
 
     const next = () => {

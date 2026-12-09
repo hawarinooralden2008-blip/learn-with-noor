@@ -143,6 +143,24 @@ export async function markStudied(): Promise<number> {
     return (data as number) || 0;
 }
 
+/* ---------- studied words on the account (needs supabase-quiz-pool.sql) ---------- */
+
+export type StudyRow = { word_id: number; missed: number };
+
+// Saves the words he opened or searched plus his misses, and returns the whole
+// list for this account. Returns null when the function is not there yet (the
+// paste has not been run) or nobody is signed in: the page then stays on the
+// browser copy it already has, so nothing breaks.
+export async function studySync(words: number[], missed: Record<string, number>): Promise<StudyRow[] | null> {
+    try {
+        const { data, error } = await sb.rpc('study_sync', { p_words: words, p_missed: missed });
+        if (error) return null;
+        return (data || []) as StudyRow[];
+    } catch (e) {
+        return null;
+    }
+}
+
 /* ---------- 1:1 chat ---------- */
 
 export type Thread = { other_id: string; name: string; last_body: string; last_at: string; unread: number };
