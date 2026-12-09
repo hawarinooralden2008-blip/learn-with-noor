@@ -768,7 +768,7 @@ export default function App() {
             </div>
         </div>, document.body)}
         <InstallHint />
-        <p className="ln-build">نسخة 8 ديسمبر · 7:48م</p>
+        <p className="ln-build">نسخة 9 ديسمبر · 8:50ص</p>
         <Bot />
     </FileCard>;
 }

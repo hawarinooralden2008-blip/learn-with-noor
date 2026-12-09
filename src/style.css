@@ -462,6 +462,6 @@ body .file-card { background: #f4e7cf !important; padding: 0 !important; box-sha
 .ln-rk-nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; color:#fff; font-size:15px; }
 .ln-rk-you { font-style:normal; font-size:11px; font-weight:900; background:#ff8a3d; color:#2b1300; border-radius:99px; padding:1px 7px; margin-inline-start:6px; vertical-align:1px; }
 .ln-rk-str { font-size:12px; font-weight:700; color:#c9a48a; flex:none; }
-.ln-rk-sc { font-weight:900; color:#ffd0a8; font-size:17px; flex:none; }
-.ln-rk-sc small { font-size:11px; font-weight:700; color:#c9a48a; margin-inline-start:4px; }
+.ln-rk-sc { font-weight:900; color:#ffd0a8; font-size:17px; flex:none; display:inline-flex; align-items:baseline; gap:4px; }
+.ln-rk-sc small { font-size:11px; font-weight:700; color:#c9a48a; }
 .ln-rk-note { text-align:center; margin-top:10px; }

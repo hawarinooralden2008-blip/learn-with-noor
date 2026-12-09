@@ -38,7 +38,7 @@ export function Rank({ signedIn, onBack }: { signedIn: boolean; onBack: () => vo
                         <ol className="ln-rk-list">
                             {rows.map(r => <li key={r.uid} className={`ln-rk-row${r.is_me ? ' on' : ''}`}>
                                 <span className="ln-rk-pos">{r.pos}</span>
-                                <span className="ln-rk-nm">{r.name || (r.is_me ? 'إنت' : 'صاحبك')}{r.is_me ? <em className="ln-rk-you">إنت</em> : null}</span>
+                                <span className="ln-rk-nm">{r.name || (r.is_me ? '' : 'صاحبك')}{r.is_me ? <em className="ln-rk-you">إنت</em> : null}</span>
                                 {r.streak > 0 ? <span className="ln-rk-str">🔥 {r.streak}</span> : null}
                                 <span className="ln-rk-sc">{r.score}<small>نقطة</small></span>
                             </li>)}
