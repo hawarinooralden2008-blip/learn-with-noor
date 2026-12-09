@@ -492,3 +492,13 @@ body .file-card { background: #f4e7cf !important; padding: 0 !important; box-sha
 .ln-quiz-line { text-align: center; font-size: 15px; font-weight: 700; margin: 0; }
 .ln-quiz-note { font-size: 13px; color: #6b5544; margin: 0; text-align: center; line-height: 1.7; }
 .ln-quiz-x2 { min-height: 44px; border-radius: 12px; border: 2px solid #2b2118; background: #fffaf0; color: #2b2118; font: inherit; font-weight: 800; cursor: pointer; }
+.ln-quiz-tabs { display: flex; gap: 6px; padding: 8px 12px; background: #f4e7cf; border-bottom: 2px dashed #2b2118; }
+.ln-quiz-tab { flex: 1; min-height: 40px; border: 2px solid #2b2118; border-radius: 10px; background: #fffaf0; color: #2b2118; font: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+.ln-quiz-tab.on { background: #ff7b00; }
+.ln-ex-tag { font-size: 12px; font-weight: 800; color: #8a5a2b; direction: ltr; text-align: left; }
+.ln-ex-q { direction: ltr; text-align: left; font-size: 16px; line-height: 2; margin: 0; font-weight: 600; color: #2b2118; }
+.ln-ex-blank { display: inline-block; min-width: 70px; height: 1em; border-bottom: 2px solid #2b2118; vertical-align: -2px; }
+.ln-ex-opt { display: flex; align-items: center; gap: 8px; direction: ltr; text-align: left; }
+.ln-ex-letter { color: #d7263d; font-weight: 900; min-width: 18px; }
+.ln-ex-sent { direction: ltr; text-align: left; font-size: 15px; line-height: 1.7; margin: 0; background: #f4e7cf; border-radius: 10px; padding: 8px 10px; }
+.ln-ex-sent b { color: #1b7a3a; }

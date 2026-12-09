@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ExamBody } from './exam';
 
 type W = { id: number; word: string; meaning: string };
 type Q = { w: W; opts: string[]; right: number };
@@ -59,6 +60,7 @@ const ICON = <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
 
 export function Quiz({ pool, all }: { pool: W[]; all: W[] }) {
     const [open, setOpen] = useState(false);
+    const [tab, setTab] = useState<'mean' | 'exam'>('mean');
     const [stage, setStage] = useState<'intro' | 'q' | 'done'>('intro');
     const [qs, setQs] = useState<Q[]>([]);
     const [i, setI] = useState(0);
@@ -118,7 +120,12 @@ export function Quiz({ pool, all }: { pool: W[]; all: W[] }) {
                 <span className="ln-quiz-title">امتحن نفسك</span>
                 <button type="button" className="ln-quiz-x" aria-label="اقفل" onClick={() => setOpen(false)}>✕</button>
             </div>
+            <div className="ln-quiz-tabs" role="tablist">
+                <button type="button" role="tab" aria-selected={tab === 'mean'} className={`ln-quiz-tab${tab === 'mean' ? ' on' : ''}`} onClick={() => setTab('mean')}>معاني الكلمات</button>
+                <button type="button" role="tab" aria-selected={tab === 'exam'} className={`ln-quiz-tab${tab === 'exam' ? ' on' : ''}`} onClick={() => setTab('exam')}>زي الوزارة</button>
+            </div>
             <div className="ln-quiz-body">
+                {tab === 'exam' ? <ExamBody onClose={() => setOpen(false)} /> : <>
                 {stage === 'intro' && (pool.length < LEAST
                     ? <>
                         <p className="ln-quiz-intro">افتح كام كلمة الأول.</p>
@@ -151,6 +158,7 @@ export function Quiz({ pool, all }: { pool: W[]; all: W[] }) {
                     {missed.length > 0 && <p className="ln-quiz-note">غلطت في: {missed.join(' · ')}</p>}
                     <button type="button" className="ln-quiz-next" onClick={start}>امتحن تاني</button>
                     <button type="button" className="ln-quiz-x2" onClick={() => setOpen(false)}>اقفل</button>
+                </>}
                 </>}
             </div>
         </dialog>
