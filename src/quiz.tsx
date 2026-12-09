@@ -146,7 +146,7 @@ export function Quiz({ pool, all }: { pool: W[]; all: W[] }) {
                 </>}
                 {stage === 'done' && <>
                     <div className="ln-quiz-end">نتيجتك</div>
-                    <div className="ln-quiz-big">{score}<small>من {qs.length}</small></div>
+                    <div className="ln-quiz-big">{score} <small>من {qs.length}</small></div>
                     <p className="ln-quiz-line">{line}</p>
                     {missed.length > 0 && <p className="ln-quiz-note">غلطت في: {missed.join(' · ')}</p>}
                     <button type="button" className="ln-quiz-next" onClick={start}>امتحن تاني</button>
