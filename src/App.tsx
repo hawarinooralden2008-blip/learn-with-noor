@@ -738,7 +738,7 @@ export default function App() {
             </div>
         </div>, document.body)}
         <InstallHint />
-        <p className="ln-build">نسخة 9 ديسمبر · 9:50ص</p>
+        <p className="ln-build">نسخة 9 ديسمبر · 9:55ص</p>
         <Quiz pool={studyPool} all={entries} />
     </FileCard>;
 }

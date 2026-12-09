@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { BANK, type BankItem } from './exam-bank';
 
 /* «زي الوزارة» — a sentence with a gap and four choices a/b/c/d, the shape of
@@ -52,6 +52,11 @@ export function ExamBody({ onClose }: { onClose: () => void }) {
     const [score, setScore] = useState(0);
     const [wrong, setWrong] = useState<string[]>([]);
     const [mode, setMode] = useState<'wiz' | 'bank'>('wiz');
+    const endRef = useRef<HTMLDivElement>(null);
+    // after answering, bring the «التالي» button into view without a scroll hunt
+    useEffect(() => {
+        if (picked !== null && endRef.current) endRef.current.scrollIntoView({ block: 'nearest' });
+    }, [picked]);
 
     const start = (m: 'wiz' | 'bank') => {
         const list = m === 'wiz' ? MODEL1.slice() : fromBank(HOW_MANY);
@@ -106,6 +111,7 @@ export function ExamBody({ onClose }: { onClose: () => void }) {
                 </div>
                 <p className="ln-ex-sent" dir="ltr">{q.pre}<b>{q.o[q.a]}</b>{q.post}</p>
                 <button type="button" className="ln-quiz-next" onClick={next}>{i + 1 >= qs.length ? 'شوف النتيجة' : 'التالي'}</button>
+                <div ref={endRef} />
             </>}
         </>}
         {stage === 'done' && <>
