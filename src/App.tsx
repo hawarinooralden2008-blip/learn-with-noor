@@ -6,6 +6,7 @@ import { entries as general } from './data';
 import { book, LESSONS } from './book';
 import logo from './photos/logo.png';
 import { TrialGift, WordRequest, Friends } from './extras';
+import { Rank } from './rank';
 
 type E = { id: number; word: string; meaning: string; line: string; lineAr: string; title: string; year: number; kind: string; book?: boolean; pos?: string; lesson?: string; sec?: string; def?: string; partial?: boolean; alt?: string[] };
 const bookEntries: E[] = book.map(b => ({ id: b.id, word: b.word, meaning: b.meaning, line: b.eg, lineAr: '', title: '', year: 0, kind: 'كتابي', book: true, pos: b.pos, lesson: b.lesson, sec: b.sec, def: b.def, partial: b.partial, alt: b.alt }));
@@ -606,7 +607,7 @@ export default function App() {
     const [kind, setKind] = useState<'all' | 'film' | 'ex' | 'book'>('all');
     const [quiz, setQuiz] = useState(false);
     const [les, setLes] = useState('');
-    const [view, setView] = useState<'words' | 'me'>(() => { try { return new URLSearchParams(location.search).has('me') ? 'me' : 'words'; } catch (e) { return 'words'; } });
+    const [view, setView] = useState<'words' | 'me' | 'rank'>(() => { try { return new URLSearchParams(location.search).has('me') ? 'me' : 'words'; } catch (e) { return 'words'; } });
     const [heard, setHeard] = useState<Record<number, boolean>>({});
     const [pid, setPid] = useState('');
     const [serverScore, setServerScore] = useState<number | null>(null);
@@ -721,10 +722,11 @@ export default function App() {
                         {pop > 0 && <span className="ln-kernels" key={pop} aria-hidden="true"><i /><i /><i /><i /><i /></span>}
                     </button>
                     <h1 className="ln-title-s" dir="ltr">Learn with <span>Noor</span></h1>
+                    <button type="button" className="ln-gift-nav" aria-label="الترتيب" onClick={() => setView('rank')}>🏆</button>
                     <button type="button" className="ln-gift-nav" aria-label="الهدية" onClick={() => { setView('me'); window.setTimeout(() => { const g = document.querySelector('.ln-gift'); if (g && g.scrollIntoView) g.scrollIntoView({ block: 'center' }); }, 400); }}>🎁</button>
                     <button type="button" className={`ln-nav${view === 'me' ? ' on' : ''}`} onClick={() => setView(view === 'words' ? 'me' : 'words')}>{view === 'words' ? 'صفحتي' : 'الكلمات'}</button>
                 </div>
-                {view === 'me' ? <Me total={entries.length} streak={streak} score={serverScore ?? Object.keys(heard).length} user={user} myNm={myNm} setMyNm={setMyNm} joy={joy} sInfo={sInfo} onRestore={onRestore} rMsg={rMsg} days={days} onAuth={afterAuth} onBack={() => setView('words')} /> : <>
+                {view === 'me' ? <Me total={entries.length} streak={streak} score={serverScore ?? Object.keys(heard).length} user={user} myNm={myNm} setMyNm={setMyNm} joy={joy} sInfo={sInfo} onRestore={onRestore} rMsg={rMsg} days={days} onAuth={afterAuth} onBack={() => setView('words')} /> : view === 'rank' ? <Rank signedIn={!!user} onBack={() => setView('me')} /> : <>
                 <div className="ln-controls">
                     <TextField label="دور على كلمة: إنجليزي أو عربي" value={q} onChange={v => { setQ(v); setLetter(''); }} />
                     <div className="ln-chiprow" role="group" aria-label="النوع">
@@ -766,7 +768,7 @@ export default function App() {
             </div>
         </div>, document.body)}
         <InstallHint />
-        <p className="ln-build">نسخة 8 ديسمبر · 7:25م</p>
+        <p className="ln-build">نسخة 8 ديسمبر · 7:48م</p>
         <Bot />
     </FileCard>;
 }

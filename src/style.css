@@ -450,3 +450,18 @@ body .file-card { background: #f4e7cf !important; padding: 0 !important; box-sha
 .lnc-rep-bar { display:flex; align-items:center; gap:8px; padding:6px 12px; background:#fff1ee; border-top:2px solid #f0e2cd; }
 .lnc-rep-t { flex:1; min-width:0; font-size:11px; font-weight:800; color:#6b5442; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .lnc-rep-x { border:none; background:none; font-size:14px; color:#c8451f; }
+
+/* friends ranking page (الترتيب) */
+.ln-rk-list { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; }
+.ln-rk-row { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; background:rgba(255,255,255,.05); border:1.5px solid rgba(255,180,120,.18); }
+.ln-rk-row.on { background:linear-gradient(90deg,rgba(255,140,60,.3),rgba(255,140,60,.06)); border-color:rgba(255,175,115,.6); }
+.ln-rk-pos { width:30px; height:30px; border-radius:10px; display:grid; place-items:center; font-weight:900; font-size:14px; background:rgba(255,255,255,.1); color:#ffd0a8; flex:none; }
+.ln-rk-row:nth-child(1) .ln-rk-pos { background:linear-gradient(160deg,#ffd23f,#e0a000); color:#4a2c00; }
+.ln-rk-row:nth-child(2) .ln-rk-pos { background:linear-gradient(160deg,#ececec,#b3b3b3); color:#3a3a3a; }
+.ln-rk-row:nth-child(3) .ln-rk-pos { background:linear-gradient(160deg,#e0a06a,#a85f22); color:#331800; }
+.ln-rk-nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:800; color:#fff; font-size:15px; }
+.ln-rk-you { font-style:normal; font-size:11px; font-weight:900; background:#ff8a3d; color:#2b1300; border-radius:99px; padding:1px 7px; margin-inline-start:6px; vertical-align:1px; }
+.ln-rk-str { font-size:12px; font-weight:700; color:#c9a48a; flex:none; }
+.ln-rk-sc { font-weight:900; color:#ffd0a8; font-size:17px; flex:none; }
+.ln-rk-sc small { font-size:11px; font-weight:700; color:#c9a48a; margin-inline-start:4px; }
+.ln-rk-note { text-align:center; margin-top:10px; }

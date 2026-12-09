@@ -302,3 +302,13 @@ export async function mediaUrl(path: string): Promise<string> {
     if (error) throw new Error(error.message);
     return data.signedUrl;
 }
+
+/* ---------- friends ranking ---------- */
+
+export type RankRow = { uid: string; name: string; score: number; streak: number; is_me: boolean; pos: number };
+
+export async function friendsBoard(): Promise<RankRow[]> {
+    const { data, error } = await sb.rpc('friends_board');
+    if (error) throw new Error(error.message);
+    return (data || []) as RankRow[];
+}
