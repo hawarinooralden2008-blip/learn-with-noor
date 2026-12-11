@@ -8,6 +8,7 @@ import logo from './photos/logo.png';
 import { TrialGift, WordRequest, Friends } from './extras';
 import { Rank } from './rank';
 import { Quiz } from './quiz';
+import { Dict } from './dict';
 
 type E = { id: number; word: string; meaning: string; line: string; lineAr: string; title: string; year: number; kind: string; book?: boolean; pos?: string; lesson?: string; sec?: string; def?: string; partial?: boolean; alt?: string[] };
 const bookEntries: E[] = book.map(b => ({ id: b.id, word: b.word, meaning: b.meaning, line: b.eg, lineAr: '', title: '', year: 0, kind: 'كتابي', book: true, pos: b.pos, lesson: b.lesson, sec: b.sec, def: b.def, partial: b.partial, alt: b.alt }));
@@ -563,7 +564,7 @@ export default function App() {
     const [kind, setKind] = useState<'all' | 'film' | 'ex' | 'book'>('all');
     const [quiz, setQuiz] = useState(false);
     const [les, setLes] = useState('');
-    const [view, setView] = useState<'words' | 'me' | 'rank'>(() => { try { return new URLSearchParams(location.search).has('me') ? 'me' : 'words'; } catch (e) { return 'words'; } });
+    const [view, setView] = useState<'words' | 'me' | 'rank' | 'dict'>(() => { try { return new URLSearchParams(location.search).has('me') ? 'me' : 'words'; } catch (e) { return 'words'; } });
     const [heard, setHeard] = useState<Record<number, boolean>>({});
     const [searched, setSearched] = useState<Record<string, boolean>>({});
     const [pid, setPid] = useState('');
@@ -719,7 +720,7 @@ export default function App() {
                     <button type="button" className="ln-gift-nav" aria-label="الهدية" onClick={() => { setView('me'); window.setTimeout(() => { const g = document.querySelector('.ln-gift'); if (g && g.scrollIntoView) g.scrollIntoView({ block: 'center' }); }, 400); }}>🎁</button>
                     <button type="button" className={`ln-nav${view === 'me' ? ' on' : ''}`} onClick={() => setView(view === 'words' ? 'me' : 'words')}>{view === 'words' ? 'صفحتي' : 'الكلمات'}</button>
                 </div>
-                {view === 'me' ? <Me total={entries.length} streak={streak} score={serverScore ?? Object.keys(heard).length} user={user} myNm={myNm} setMyNm={setMyNm} joy={joy} sInfo={sInfo} onRestore={onRestore} rMsg={rMsg} days={days} onAuth={afterAuth} onBack={() => setView('words')} /> : view === 'rank' ? <Rank signedIn={!!user} onBack={() => setView('me')} /> : <>
+                {view === 'dict' ? <Dict onBack={() => setView('words')} /> : view === 'me' ? <Me total={entries.length} streak={streak} score={serverScore ?? Object.keys(heard).length} user={user} myNm={myNm} setMyNm={setMyNm} joy={joy} sInfo={sInfo} onRestore={onRestore} rMsg={rMsg} days={days} onAuth={afterAuth} onBack={() => setView('words')} /> : view === 'rank' ? <Rank signedIn={!!user} onBack={() => setView('me')} /> : <>
                 <div className="ln-controls">
                     <TextField label="دور على كلمة: إنجليزي أو عربي" value={q} onChange={v => { setQ(v); setLetter(''); }} />
                     <div className="ln-chiprow" role="group" aria-label="النوع">
@@ -733,6 +734,7 @@ export default function App() {
                         <FileButton variant={quiz ? 'primary' : 'secondary'} compact onClick={() => setQuiz(!quiz)}>{quiz ? 'اقفل وضع الاختبار' : 'وضع الاختبار: اخفي المعنى'}</FileButton>
                         <div className="ln-count" role="status">{list.length} كلمة{nq || letter || kind !== 'all' ? ` من ${entries.length}` : ''}</div>
                     </div>
+                    <button type="button" className="ln-dict-open" onClick={() => setView('dict')}>📖 مش لاقي كلمة؟ دور في القاموس الكامل</button>
                 </div>
                 {list.length === 0 && <p className="ln-empty">مفيش نتيجة. جرّب جزء من الكلمة، أو معناها بالعربي، أو دوس على حرف.</p>}
                 {isFront ? <>
@@ -761,7 +763,7 @@ export default function App() {
             </div>
         </div>, document.body)}
         <InstallHint />
-        <p className="ln-build">نسخة 9 ديسمبر · 10:00ص</p>
+        <p className="ln-build">نسخة 11 ديسمبر · 10:30ص</p>
         <Quiz pool={studyPool} all={entries} onMiss={pushMiss} />
     </FileCard>;
 }
