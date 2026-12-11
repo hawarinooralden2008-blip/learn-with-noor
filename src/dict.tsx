@@ -182,6 +182,7 @@ export function Dict({ onBack }: { onBack: () => void }) {
             <p>
                 ملفات القاموس نفسها (المشتقة من المصادر دي) متاحة للتحميل من نفس الموقع، بنفس الرخص،
                 في مجلد <bdi dir="ltr">/dict/</bdi>. لو وزّعت نسخة منها، لازم تحافظ على نفس الرخص والنسبة دي.
+                {' '}<a href={`${BASE}dict/LICENSE.txt`} target="_blank" rel="noopener noreferrer">نص الرخص كامل</a>
             </p>
         </div>
     </div>;

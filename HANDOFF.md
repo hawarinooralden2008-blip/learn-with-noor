@@ -50,11 +50,21 @@ Project id: `oylgugeykgbxfaqpgcud` — https://supabase.com/dashboard/project/oy
 | `supabase-bet-stage25.sql` | streak bet: `bets`, `bet_end_votes`, `today_cairo`, `bet_run`, `challenge_friend`, `respond_bet`, `vote_end_bet`, `settle_bet`, `cancel_bet`, `my_bets`; also redefines `mark_studied` and `pair_streak` |
 | `supabase-chat-full.sql` | full chat on top of stage 2: `dm_typing`, media columns on `dm_messages`, the private `dm` storage bucket + policies, `chat_threads`, `chat_send`, `chat_thread`, `chat_delete`, `chat_typing_set`, `chat_typing_get` |
 | `supabase-rank.sql` | `friends_board()` — me plus my friends ranked by points, for the «الترتيب» page |
-| `supabase-quiz-pool.sql` | studied words on the account: `study_words` + `study_sync(words, missed)`. **Not pasted yet** as of 9 Dec 9:45am; the page code is ready and falls back to the phone copy until the paste is done. |
-| `supabase-groups.sql` | groups: `study_groups`, `group_members`, `group_messages`, `group_blocks`, `group_reports` + `create_group`, `join_group`, `group_leave`, `my_groups`, `group_people`, `group_chat`, `group_send`, `group_remove`, `group_block`, `group_report`, `group_streak`. **Not pasted yet** — no page code uses it. |
+| `supabase-quiz-pool.sql` | studied words on the account: `study_words` + `study_sync(words, missed)`. **Pasted by Noor 9 Dec** and verified the same day: a fresh sign-in on a clean browser got the account's 9 words back. The page still falls back to the phone copy if the call fails. |
+| `supabase-groups.sql` | groups: `study_groups`, `group_members`, `group_messages`, `group_blocks`, `group_reports` + `create_group`, `join_group`, `group_leave`, `my_groups`, `group_people`, `group_chat`, `group_send`, `group_remove`, `group_block`, `group_report`, `group_streak`. Written and tested on a local Postgres 16. **Not pasted, and no page code uses it**: Noor said «فكك من الجروبات دلوقتي» on 9 Dec and asked for the dictionary instead. A draft UI (`src/groups.tsx` + group calls at the end of `src/board.ts`) was written but is deliberately uncommitted and not imported anywhere. Group streak rule: a day counts when at least two different members studied. |
 
 - Tables that predate these stages and are **not** in the repo: `players` (id, user_id, name, score, streak, created_at, last_day), the public `board` view over it, and the score functions `start_player`, `reveal_word`, `claim_device`, `my_score`, `set_name`, `my_name`, `touch_streak`, `restore_streak`. They were created in the dashboard before the repo existed. `board` is the one public view: `id, name, score, streak`. **Points = one per word opened**, and `friends_board()` reads the same numbers the public leaderboard shows.
 - Storage buckets: `dm` (private, chat photos and voice notes, path `<uid>/<file>`), plus whatever the trial gift uses.
+
+## The dictionary (added 11 Dec 2026)
+
+Noor asked for «كل كلمات الانجلش». It is a separate page, not mixed into the book words.
+
+- `src/dict.tsx` — the search page. Button «📖 مش لاقي كلمة؟ دور في القاموس الكامل» sits under the search controls in the words view; `view === 'dict'`.
+- `public/dict/*.json` — the data, one file per two-letter prefix (568 files, 15 MB total). `meta.json` carries the counts. Fetched on demand, so opening the page loads nothing.
+- 190,765 headwords, 93,543 with Arabic, 97,222 English-only. Sources and licences are printed on the page and in `public/dict/LICENSE.txt`: FreeDict eng-ara 0.6.3 (GPL-2.0+), Wiktionary via kaikki.org (CC BY-SA 4.0), Princeton WordNet 3.0 (WordNet licence). **The attribution and licence block must stay on the page** — it is a licence condition, not decoration.
+- `scripts/build-dict.py` regenerates the shards; `NOTES-dict.md` has the inputs and the known gaps.
+- Page weight for one search at 390 px: index 4 KB + app.js 217 KB gzipped (unchanged, shared with the rest of the site) + one shard (25 KB for `ex`, 145 KB worst case for `co`).
 
 ## Where the content lives
 

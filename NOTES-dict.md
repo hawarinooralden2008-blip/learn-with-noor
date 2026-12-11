@@ -1,0 +1,50 @@
+# القاموس — how the dictionary section was built
+
+Added 11 Dec 2026, at Noor's request: he wanted every English word in the site.
+
+## What is live
+
+A separate «القاموس» page (button under the search controls, `src/dict.tsx`).
+It is not mixed into the book words or his study list.
+
+- 190,765 headwords: 93,543 with at least one Arabic meaning, 97,222 with an
+  English definition only.
+- Search fetches one small file per two-letter prefix from `public/dict/`, so
+  opening the page downloads no data. `co.json` is the biggest shard (474 KB
+  raw / ~145 KB gzipped); `ex.json` is 81 KB raw / 25 KB gzipped.
+- Missing word → «مش لاقي الكلمة» plus up to 8 near matches from the same shard.
+- Plural / -ed / -ing forms fall back to the plain form ("apples" is a headword
+  itself; "running" finds "run").
+- Each result has a speaker button (browser English voice) and, when there is
+  no Arabic, the English definition is read aloud too.
+
+## Sources (licences must stay on the page — see `public/dict/LICENSE.txt`)
+
+| source | what it gives | licence |
+| --- | --- | --- |
+| FreeDict English–Arabic 0.6.3 (ArabEyes) | Arabic meanings, 87,424 entries | GPL-2.0-or-later |
+| Wiktionary English via kaikki.org | Arabic translations + definitions | CC BY-SA 4.0 |
+| Princeton WordNet 3.0 | English definitions, part of speech, sense order | WordNet licence |
+
+No paid dictionary was scraped or copied.
+
+## Rebuilding
+
+```
+# inputs (not in the repo): /downloads/dictsrc/{eng-ara.tei, WNdb-3.0.tar.gz, kaikki-ar.jsonl}
+python3 scripts/build-dict.py     # writes public/dict/*.json + meta.json
+npm run build
+```
+
+`kaikki-ar.jsonl` is `zcat kaikki.org-dictionary-English.jsonl.gz | grep -F '"code": "ar"'`
+from https://kaikki.org/dictionary/English/ (534 MB compressed, 3.4 GB raw).
+
+## Known gaps
+
+- Words that have neither an Arabic meaning nor a WordNet/Wiktionary definition
+  are not included (about 1M Wiktionary-only headwords, mostly inflections,
+  names and technical terms).
+- Arabic glosses come from two sources with different styles; some entries have
+  several near-duplicates, and a few are wrong (Wiktionary noise).
+- WordNet sense order is by frequency, so occasionally the definition shown is
+  not the everyday sense.
