@@ -1,0 +1,12 @@
+{
+ "headwords": 190765,
+ "with_arabic": 93543,
+ "english_only": 97222,
+ "shards": 568,
+ "sources": [
+  "FreeDict English-Arabic 0.6.3, ArabEyes (GPL-2.0-or-later)",
+  "Wiktionary English extract via kaikki.org (CC BY-SA 4.0)",
+  "Princeton WordNet 3.0 (WordNet licence)"
+ ],
+ "built": "2026-12-11"
+}

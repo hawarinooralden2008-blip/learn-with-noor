@@ -1,0 +1,29 @@
+Learn with Noor — English dictionary data (files in this folder)
+==============================================================
+
+These JSON files are a combined, machine-generated dictionary. Each part keeps
+the licence of the source it came from. Nothing here is copied from a paid or
+closed dictionary (no Oxford, Longman, Almaany, Glosbe or similar).
+
+1) Arabic meanings — FreeDict English–Arabic 0.6.3 (ArabEyes.org)
+   Licence: GNU General Public License, version 2 or any later version.
+   Copyright (C) 1999–2017 the FreeDict / ArabEyes contributors.
+   Source: https://freedict.org/  (dictionary "eng-ara")
+   Redistribution of the parts derived from it must keep this licence and
+   notice, and the source must stay available.
+
+2) Arabic meanings and English definitions — Wiktionary (English), extracted
+   by kaikki.org
+   Licence: Creative Commons Attribution-ShareAlike 4.0 International
+   (CC BY-SA 4.0). Attribution: Wiktionary contributors, https://en.wiktionary.org/
+   Extractor: https://kaikki.org/dictionary/English/
+   Redistribution of the parts derived from it must credit Wiktionary and stay
+   under CC BY-SA 4.0.
+
+3) English definitions and part of speech — Princeton WordNet 3.0
+   Licence: the WordNet 3.0 licence (permissive, attribution required).
+   Copyright 2006 by Princeton University. All rights reserved.
+   https://wordnet.princeton.edu/
+
+How the files were produced: scripts/build-dict.py in the site repository.
+The site page that reads them is src/dict.tsx.
