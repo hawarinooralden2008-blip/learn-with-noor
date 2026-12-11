@@ -330,3 +330,79 @@ export async function friendsBoard(): Promise<RankRow[]> {
     if (error) throw new Error(error.message);
     return (data || []) as RankRow[];
 }
+
+/* ---------- groups (needs supabase-groups.sql) ---------- */
+
+export type GroupRow = {
+    id: string; name: string; code: string; is_owner: boolean;
+    members: number; cap: number; streak: number; i_today: boolean; others_today: number;
+};
+export type GroupPerson = { uid: string; name: string; is_owner: boolean; studied_today: boolean };
+export type GroupMsg = { id: string; uid: string; name: string; body: string; created_at: string };
+
+// Returns null when supabase-groups.sql has not been pasted yet (or nobody is
+// signed in). The page then hides the whole groups section, so deploying this
+// before the paste changes nothing for him.
+export async function myGroups(): Promise<GroupRow[] | null> {
+    try {
+        const { data, error } = await sb.rpc('my_groups');
+        if (error) return null;
+        return (data || []) as GroupRow[];
+    } catch (e) { return null; }
+}
+
+export async function createGroup(name: string): Promise<{ id: string; code: string }> {
+    const { data, error } = await sb.rpc('create_group', { p_name: name });
+    if (error) throw new Error(error.message);
+    const row = (data as { id: string; code: string }[])[0];
+    if (!row) throw new Error('failed');
+    return row;
+}
+
+export async function joinGroup(code: string): Promise<string> {
+    const { data, error } = await sb.rpc('join_group', { p_code: code });
+    if (error) throw new Error(error.message);
+    return String(data || '');
+}
+
+export async function groupLeave(id: string): Promise<string> {
+    const { data, error } = await sb.rpc('group_leave', { p_group: id });
+    if (error) throw new Error(error.message);
+    return String(data || '');
+}
+
+export async function groupPeople(id: string): Promise<GroupPerson[]> {
+    const { data, error } = await sb.rpc('group_people', { p_group: id });
+    if (error) throw new Error(error.message);
+    return (data || []) as GroupPerson[];
+}
+
+export async function groupChat(id: string): Promise<GroupMsg[]> {
+    const { data, error } = await sb.rpc('group_chat', { p_group: id });
+    if (error) throw new Error(error.message);
+    return (data || []) as GroupMsg[];
+}
+
+export async function groupSend(id: string, body: string): Promise<string> {
+    const { data, error } = await sb.rpc('group_send', { p_group: id, p_body: body });
+    if (error) throw new Error(error.message);
+    return String(data || '');
+}
+
+export async function groupRemove(id: string, uid: string): Promise<string> {
+    const { data, error } = await sb.rpc('group_remove', { p_group: id, p_uid: uid });
+    if (error) throw new Error(error.message);
+    return String(data || '');
+}
+
+export async function groupBlock(id: string, uid: string): Promise<string> {
+    const { data, error } = await sb.rpc('group_block', { p_group: id, p_uid: uid });
+    if (error) throw new Error(error.message);
+    return String(data || '');
+}
+
+export async function groupReport(id: string, messageId: string, reason: string): Promise<string> {
+    const { data, error } = await sb.rpc('group_report', { p_group: id, p_message: messageId, p_reason: reason });
+    if (error) throw new Error(error.message);
+    return String(data || '');
+}

@@ -48,3 +48,22 @@ from https://kaikki.org/dictionary/English/ (534 MB compressed, 3.4 GB raw).
   several near-duplicates, and a few are wrong (Wiktionary noise).
 - WordNet sense order is by frequency, so occasionally the definition shown is
   not the everyday sense.
+
+## Pronunciation clips (11 Dec 2026)
+
+Noor said «مشكلة مفيش صوت»: the site relied on the phone's speech voices and his
+iPhone played nothing. Now every word has a real mp3 clip.
+
+- 13,512 clips: every word on the site (book + films + examples, 2,581 distinct)
+  plus the common dictionary headwords (wordfreq zipf >= 4.5).
+- Piper (en_US-lessac-medium, neural, offline) -> mp3 mono 22.05 kHz 32 kbps,
+  silence trimmed. Total ~41 MB, average 3 KB, biggest 6.5 KB.
+- Path: `public/audio/<first two chars>/<slug>.mp3`, slug = lowercase, apostrophes
+  dropped, everything else non-alphanumeric -> `_`. `src/audio.ts` builds the same
+  path, so keep the two in step.
+- Playback: `playClip()` plays the file; `speechSynthesis` runs only when a clip
+  is missing (a rare dictionary word). The sentence under a card is still spoken
+  by the phone voice, not by a clip.
+- Regenerate: `python3 scripts/gen_audio.py [start] [count]` (resumable, skips
+  files already there). Voice model is not in the repo:
+  https://huggingface.co/rhasspy/piper-voices (en/en_US/lessac/medium).

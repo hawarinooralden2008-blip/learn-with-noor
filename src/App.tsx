@@ -9,6 +9,7 @@ import { TrialGift, WordRequest, Friends } from './extras';
 import { Rank } from './rank';
 import { Quiz } from './quiz';
 import { Dict } from './dict';
+import { playClip } from './audio';
 
 type E = { id: number; word: string; meaning: string; line: string; lineAr: string; title: string; year: number; kind: string; book?: boolean; pos?: string; lesson?: string; sec?: string; def?: string; partial?: boolean; alt?: string[] };
 const bookEntries: E[] = book.map(b => ({ id: b.id, word: b.word, meaning: b.meaning, line: b.eg, lineAr: '', title: '', year: 0, kind: 'كتابي', book: true, pos: b.pos, lesson: b.lesson, sec: b.sec, def: b.def, partial: b.partial, alt: b.alt }));
@@ -197,6 +198,14 @@ function recUrl(word: string): string {
     return /^[a-z]+$/.test(k) ? `https://ssl.gstatic.com/dictionary/static/sounds/20200429/${k}--_gb_1.mp3` : '';
 }
 function sayWord(word: string, line: string, setMsg?: (m: string) => void) {
+    // real clip first (works on iPhones with no English voice installed)
+    playClip(word).then(ok => {
+        if (ok) { if (line) speakIt(line, '', setMsg); return; }
+        sayWordFallback(word, line, setMsg);
+    });
+}
+
+function sayWordFallback(word: string, line: string, setMsg?: (m: string) => void) {
     const url = recUrl(word);
     if (!url) { speakIt(word, line, setMsg); return; }
     let done = false;
@@ -763,7 +772,7 @@ export default function App() {
             </div>
         </div>, document.body)}
         <InstallHint />
-        <p className="ln-build">نسخة 11 ديسمبر · 10:30ص</p>
+        <p className="ln-build">نسخة 11 ديسمبر · 10:45ص</p>
         <Quiz pool={studyPool} all={entries} onMiss={pushMiss} />
     </FileCard>;
 }

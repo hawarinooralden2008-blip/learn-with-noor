@@ -66,6 +66,15 @@ Noor asked for «كل كلمات الانجلش». It is a separate page, not mi
 - `scripts/build-dict.py` regenerates the shards; `NOTES-dict.md` has the inputs and the known gaps.
 - Page weight for one search at 390 px: index 4 KB + app.js 217 KB gzipped (unchanged, shared with the rest of the site) + one shard (25 KB for `ex`, 145 KB worst case for `co`).
 
+## Sound (fixed 11 Dec 2026)
+
+Noor reported «مشكلة مفيش صوت». The site used the phone's speech voices, and his iPhone has none for English, so nothing played. Every word now has a real mp3.
+
+- `public/audio/<two letters>/<slug>.mp3` — 13,512 clips, ~41 MB total, average 3 KB, biggest 6.5 KB, mono 22.05 kHz 32 kbps.
+- `src/audio.ts` — `clipUrl()` / `playClip()`; the speaker buttons play the file first and use `speechSynthesis` only when no clip exists. Keep the slug rules in `src/audio.ts` and `scripts/gen_audio.py` identical.
+- Coverage: every word on the site plus dictionary headwords with wordfreq zipf >= 4.5. A rare dictionary word still falls back to the phone voice, and the example sentence under a card is still spoken by the phone voice.
+- Regenerate with `scripts/gen_audio.py` (Piper voice en_US-lessac-medium, not in the repo).
+
 ## Where the content lives
 
 - `src/data.ts` — **1387** general entries, ids `1`–`1387`, shape `{ id, word, meaning, line, lineAr, title, year, kind }`.

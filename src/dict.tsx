@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { playClip } from './audio';
 
 /* The dictionary: 190k English headwords served as small per-prefix files, so
    opening the page costs nothing and one search fetches one small file.
@@ -78,6 +79,10 @@ function near(q: string, s: Shard): string[] {
 }
 
 function say(word: string) {
+    playClip(word).then(ok => { if (!ok) sayVoice(word); });
+}
+
+function sayVoice(word: string) {
     try {
         const ss = window.speechSynthesis;
         if (!ss || typeof SpeechSynthesisUtterance === 'undefined') return;
